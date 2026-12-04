@@ -268,9 +268,7 @@ jobs:
 
       - name: Save integration Go build cache
         if: >-
-          success() && github.repository == 'armadaproject/armada' &&
-          github.ref == 'refs/heads/master' &&
-          (github.event_name == 'push' || github.event_name == 'schedule') &&
+          success() &&
           steps.build-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
         with:
